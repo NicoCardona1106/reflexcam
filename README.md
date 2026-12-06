@@ -21,7 +21,7 @@
 
 | Ruta | Qué muestra |
 |---|---|
-| `/` | Portada con la cámara que gira (secuencia de fotogramas), últimos trabajos, equipo y contacto |
+| `/` | Portada con la cámara que gira (secuencia de fotogramas), últimos trabajos y contacto |
 | `/portafolio` | Galería completa, filtrable por categoría (`/portafolio/retratos`, `/urbano`, `/lifestyle`…) |
 | `/sobre-mi` | Quién está detrás de Reflexcam, servicios y contacto directo por WhatsApp |
 | `/contacto` | Formulario que arma el mensaje y lo abre en WhatsApp, más correo y redes |
@@ -74,7 +74,7 @@ Ambos viven en [`src/lib/site.ts`](src/lib/site.ts). Todos los botones de contac
 
 ### Textos y servicios
 
-- Portada: componentes en [`src/components/`](src/components/) (`Hero`, `UltimosTrabajos`, `Equipo`, `Footer`…).
+- Portada: componentes en [`src/components/`](src/components/) (`Hero`, `UltimosTrabajos`, `Footer`…).
 - Sobre mí y servicios: [`src/app/sobre-mi/page.tsx`](src/app/sobre-mi/page.tsx).
 - Colores, tipografía y espaciados: tokens en [`src/app/globals.css`](src/app/globals.css).
 
