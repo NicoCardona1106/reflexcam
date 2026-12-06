@@ -73,6 +73,18 @@ const BLEND = 0;
 // galería de 5 px. Se acerca un 45 %: el LCD (x 0.29-0.63 del frame) y el botón
 // ▶ (x 0.68) siguen dentro de pantalla; solo se recortan los bordes del estudio.
 const PORTRAIT_ZOOM = 1.45;
+// En el video la cámara no está centrada: ocupa del 31 % al 93 % de la altura
+// del frame (centro ≈ 62 %, medido en el frame 0 y el 91). Centrar el frame
+// dejaba mucho aire encima de la cámara (pedido de Juan, 6-dic): se centra la
+// CÁMARA en el espacio bajo el menú fijo; en vertical, un poco más arriba para
+// que los rótulos de abajo no la tapen.
+const CAMERA_CENTER_Y = 0.62;
+const NAV_HEIGHT_CSS = 64; // h-16 del Navbar
+const PORTRAIT_CAMERA_Y = 0.36; // fracción de la altura del canvas
+// En horizontal: un 10 % más cerca y al 44 % del espacio bajo el menú (no al
+// 50 %), para que los rótulos de abajo no le pisen la base.
+const LANDSCAPE_ZOOM = 1.1;
+const LANDSCAPE_CAMERA_Y = 0.44;
 const EDGE_FADE_FRACTION = 0.24; // del lado menor de la imagen dibujada (0.16 con el clip oscuro anterior)
 // Velo uniforme sobre el video para acercar su fondo de estudio (más claro)
 // al color de la página sin apagar la cámara. Calibrado visualmente.
@@ -206,12 +218,18 @@ export default function Hero() {
         baseImg.naturalWidth,
         baseImg.naturalHeight
       );
-      if (canvas.width < canvas.height) {
-        t.drawW *= PORTRAIT_ZOOM;
-        t.drawH *= PORTRAIT_ZOOM;
-        t.dx = (canvas.width - t.drawW) / 2;
-        t.dy = (canvas.height - t.drawH) / 2;
-      }
+      const portrait = canvas.width < canvas.height;
+      const zoom = portrait ? PORTRAIT_ZOOM : LANDSCAPE_ZOOM;
+      t.drawW = Math.round(t.drawW * zoom);
+      t.drawH = Math.round(t.drawH * zoom);
+      t.dx = Math.round((canvas.width - t.drawW) / 2);
+      const nav = NAV_HEIGHT_CSS * (canvas.width / (canvas.clientWidth || 1));
+      const cameraY = portrait
+        ? canvas.height * PORTRAIT_CAMERA_Y
+        : nav + (canvas.height - nav) * LANDSCAPE_CAMERA_Y;
+      // en píxeles enteros: con medio píxel, el borde de la imagen y el de su
+      // fundido se suavizan por separado y queda una línea clara
+      t.dy = Math.round(cameraY - CAMERA_CENTER_Y * t.drawH);
       ctx.drawImage(baseImg, t.dx, t.dy, t.drawW, t.drawH);
 
       // Fundido con el frame siguiente según la parte decimal de framePos. Con
@@ -397,6 +415,10 @@ export default function Hero() {
       for (const [x0, y0, x1, y1] of edges) {
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, `rgba(${BG_RGB}, 1)`);
+        // franja sólida en el borde: el aro de la base giratoria deja una
+        // línea clara en las últimas filas del frame, visible desde que la
+        // cámara se subió (antes quedaba casi al pie de la pantalla)
+        g.addColorStop(0.08, `rgba(${BG_RGB}, 1)`);
         g.addColorStop(1, `rgba(${BG_RGB}, 0)`);
         ctx.fillStyle = g;
         const horizontal = y0 === y1;

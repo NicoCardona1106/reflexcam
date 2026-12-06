@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { WHATSAPP_URL } from "@/lib/site";
+import { SERVICIOS, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sobre mí — Reflexcam Photography",
@@ -59,15 +59,6 @@ const ICONOS = {
   ),
 };
 
-const SERVICIOS: { nombre: string; icono: keyof typeof ICONOS }[] = [
-  { nombre: "Fotografía Profesional", icono: "camara" },
-  { nombre: "Producción Audiovisual", icono: "claqueta" },
-  { nombre: "Diseño Gráfico y Branding", icono: "pincel" },
-  { nombre: "Contenido para Redes Sociales", icono: "play" },
-  { nombre: "Fotografía de Producto y Publicidad", icono: "caja" },
-  { nombre: "Soluciones Creativas", icono: "bombillo" },
-];
-
 function Icono({ nombre, className }: { nombre: keyof typeof ICONOS; className?: string }) {
   return (
     <svg
@@ -94,7 +85,13 @@ function Flecha({ className }: { className?: string }) {
   );
 }
 
-const ETIQUETA = "text-label-mono uppercase tracking-[0.35em] text-on-surface-variant";
+// Una sola escala para toda la página (Juan, 6-dic: «unas letras más grandes
+// que otras»): etiqueta, título de sección, párrafo y botón, cada uno con un
+// único tamaño, peso y espaciado.
+const ETIQUETA = "text-label-mono uppercase tracking-[0.3em] text-on-surface-variant";
+const TITULO = "text-headline-md md:text-[30px] md:leading-tight font-medium text-primary";
+const PARRAFO = "text-body-md text-on-surface-variant";
+const BOTON = "text-label-mono uppercase tracking-[0.2em] text-primary";
 
 export default function SobreMiPage() {
   return (
@@ -104,34 +101,36 @@ export default function SobreMiPage() {
       <main className="flex-1">
         {/* Portada: foto a la derecha que se funde con el fondo */}
         <section className="relative overflow-hidden border-b border-outline-variant/30 pt-16">
-          {/* ponytail: foto provisional de 720 px (llegó por WhatsApp); ancho tope para no estirarla. Con la original, quitar max-w y unoptimized. */}
-          <div className="absolute inset-0 md:left-auto md:w-[58%] md:max-w-[720px]">
+          {/* La foto arranca bajo el menú fijo (top-16): antes el menú le tapaba el pelo.
+              ponytail: foto provisional de 720 px (llegó por WhatsApp); a 560 px de ancho se ve nítida.
+              Con la original, subir max-w y quitar unoptimized. */}
+          <div className="absolute inset-x-0 top-16 bottom-0 md:left-auto md:w-[44%] md:max-w-[560px]">
             <Image
               src="/sobre-mi/juan.webp"
               alt="Juan Esteban Hurtado, fundador de Reflexcam Photography"
               fill
               priority
               unoptimized
-              sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover object-[50%_0%]"
+              sizes="(min-width: 768px) 560px, 100vw"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/10 md:bg-gradient-to-r md:from-background md:via-background/40 md:to-transparent" />
           </div>
 
-          <div className="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-64 pb-unit-xl md:py-28 lg:py-32">
+          <div className="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-80 pb-unit-xl md:py-28 lg:py-32">
             <p className={ETIQUETA}>Detrás de la cámara</p>
             <h1 className="text-headline-lg-mobile text-[44px] md:text-headline-xl md:text-[88px] text-primary uppercase mt-unit-sm">
               Sobre mí
             </h1>
             <div className="h-px w-14 bg-primary/70 my-unit-lg" />
-            <p className="text-body-lg text-on-surface max-w-md">
+            <p className={`${PARRAFO} text-on-surface max-w-md`}>
               Soy Juan Esteban Hurtado, fotógrafo, filmmaker y creador visual.
               Detrás de Reflexcam Photography está la pasión por contar
               historias a través de la imagen.
             </p>
             <Link
               href="/portafolio"
-              className="group inline-flex items-center gap-unit-md mt-unit-lg text-label-mono uppercase tracking-[0.25em] text-primary"
+              className={`group inline-flex items-center gap-unit-md mt-unit-lg ${BOTON}`}
             >
               <span className="grid place-items-center size-11 rounded-full border border-primary/70 group-hover:bg-primary group-hover:text-background transition-colors duration-150">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-3.5 translate-x-px">
@@ -148,11 +147,11 @@ export default function SobreMiPage() {
           <section className="grid gap-unit-lg lg:grid-cols-[1fr_1.15fr_1fr_1.15fr] lg:gap-0">
             <div className="lg:pr-unit-lg">
               <p className={ETIQUETA}>Quiénes somos</p>
-              <h2 className="text-headline-md md:text-[30px] md:leading-tight font-medium text-primary mt-unit-md">
+              <h2 className={`${TITULO} mt-unit-md`}>
                 Una mirada creativa para grandes ideas
               </h2>
             </div>
-            <div className="space-y-unit-sm text-caption text-on-surface-variant lg:border-l lg:border-outline-variant/60 lg:px-unit-lg">
+            <div className={`space-y-unit-sm ${PARRAFO} lg:border-l lg:border-outline-variant/60 lg:px-unit-lg`}>
               <p>
                 En Reflexcam Photography combinamos experiencia, tecnología y
                 creatividad para transformar proyectos en contenidos visuales
@@ -165,11 +164,11 @@ export default function SobreMiPage() {
             </div>
             <div className="lg:border-l lg:border-outline-variant/60 lg:px-unit-lg">
               <p className={ETIQUETA}>Qué hacemos</p>
-              <h2 className="text-headline-md md:text-[30px] md:leading-tight font-medium text-primary mt-unit-md">
+              <h2 className={`${TITULO} mt-unit-md`}>
                 Creamos contenido con propósito
               </h2>
             </div>
-            <p className="text-caption text-on-surface-variant lg:border-l lg:border-outline-variant/60 lg:pl-unit-lg">
+            <p className={`${PARRAFO} lg:border-l lg:border-outline-variant/60 lg:pl-unit-lg`}>
               Ofrecemos soluciones audiovisuales y gráficas para marcas,
               empresas y personas que buscan destacar. Desde una sesión
               fotográfica hasta una estrategia visual completa, trabajamos
@@ -190,7 +189,7 @@ export default function SobreMiPage() {
                     href={wa(`Hola Reflexcam, me interesa: ${s.nombre}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-unit-md h-full border border-outline-variant/60 bg-surface-container-lowest px-unit-lg py-5 text-body-md text-primary hover:border-primary/60 transition-colors duration-150"
+                    className="group flex items-center gap-unit-md h-full min-h-24 border border-outline-variant/60 bg-surface-container-lowest px-unit-lg py-5 text-body-md text-primary hover:border-primary/60 transition-colors duration-150"
                   >
                     <Icono nombre={s.icono} className="size-7 shrink-0 text-on-surface" />
                     <span className="flex-1">{s.nombre}</span>
@@ -215,22 +214,20 @@ export default function SobreMiPage() {
             </div>
             <div className="relative flex flex-col md:flex-row md:items-center gap-unit-lg px-unit-lg py-unit-lg md:py-10 md:pl-[46%] md:pr-unit-lg lg:pr-unit-xl">
               <div className="flex-1">
-                <p className="text-label-mono leading-relaxed uppercase tracking-[0.25em] text-on-surface-variant">
+                <p className={`${ETIQUETA} leading-relaxed`}>
                   ¿Tienes un proyecto en mente?
                 </p>
-                <p className="text-headline-md md:text-[30px] md:leading-tight font-medium text-primary mt-unit-sm">
+                <p className={`${TITULO} mt-unit-sm`}>
                   Hablemos y hagámoslo realidad.
                 </p>
               </div>
-              <a
-                href={wa("Hola Reflexcam, tengo un proyecto en mente")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-unit-md self-start md:self-auto border border-primary/70 px-unit-lg py-unit-md text-label-mono uppercase tracking-widest text-primary hover:bg-primary hover:text-background transition-colors duration-150"
+              <Link
+                href="/contacto"
+                className={`group inline-flex items-center justify-center gap-unit-md self-start md:self-auto border border-primary/70 px-unit-lg py-unit-md ${BOTON} hover:bg-primary hover:text-background transition-colors duration-150`}
               >
                 Contactar ahora
                 <Flecha className="size-4 group-hover:translate-x-1 transition-transform duration-150" />
-              </a>
+              </Link>
             </div>
           </section>
         </div>

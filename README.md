@@ -24,6 +24,7 @@
 | `/` | Portada con la cámara que gira (secuencia de fotogramas), últimos trabajos, equipo y contacto |
 | `/portafolio` | Galería completa, filtrable por categoría (`/portafolio/retratos`, `/urbano`, `/lifestyle`…) |
 | `/sobre-mi` | Quién está detrás de Reflexcam, servicios y contacto directo por WhatsApp |
+| `/contacto` | Formulario que arma el mensaje y lo abre en WhatsApp, más correo y redes |
 | `/privacidad` · `/terminos` | Política de tratamiento de datos (Ley 1581) y términos |
 
 Todo es estático: no hay base de datos ni variables de entorno obligatorias.
