@@ -102,15 +102,15 @@ export default function SobreMiPage() {
         {/* Portada: foto a la derecha que se funde con el fondo */}
         <section className="relative overflow-hidden border-b border-outline-variant/30 pt-16">
           {/* La foto arranca bajo el menú fijo (top-16): antes el menú le tapaba el pelo.
-              Foto original de Juan (_DSC1010, 6-dic) a 1400 px; Next la sirve al tamaño de pantalla. */}
+              Foto de Juan en estudio (6-dic, horizontal 1672 px): object-[72%] mantiene la cara a la vista en celular. */}
           <div className="absolute inset-x-0 top-16 bottom-0 md:left-auto md:w-[44%] md:max-w-[560px]">
             <Image
-              src="/sobre-mi/juan-dsc1010.webp"
+              src="/sobre-mi/juan-estudio.webp"
               alt="Juan Esteban Hurtado, fundador de Reflexcam Photography"
               fill
               priority
               sizes="(min-width: 768px) 560px, 100vw"
-              className="object-cover object-top"
+              className="object-cover object-[72%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/10 md:bg-gradient-to-r md:from-background md:via-background/40 md:to-transparent" />
           </div>
