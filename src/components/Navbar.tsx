@@ -31,6 +31,9 @@ export default function Navbar() {
           <Link className={LINK_CLASS} href="/portafolio">
             Portafolio
           </Link>
+          <Link className={LINK_CLASS} href="/app">
+            App
+          </Link>
           <Link className={LINK_CLASS} href="/contacto">
             Contacto
           </Link>

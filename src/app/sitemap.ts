@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}/sobre-mi`, priority: 0.8 },
     { url: `${SITE_URL}/contacto`, priority: 0.8 },
+    { url: `${SITE_URL}/app`, priority: 0.8 },
     { url: `${SITE_URL}/privacidad`, priority: 0.3 },
     { url: `${SITE_URL}/terminos`, priority: 0.3 },
   ];
